@@ -147,7 +147,7 @@ namespace Tankontroller.Scenes
                 }
 
                 //If there is only on player remaining, the GameOverScene is transitioned to
-                //audio bug should be fixed now since we stop the tankMoveSound (sfx) before we transition to a new scene
+                //Audio bug is fixed now since we call the Stop() method on tankMoveSound (sfx) playing before we transition to gameOverScene.
                 List<int> remainingTeamsList = remainingTeams();
                 if (remainingTeamsList.Count <= 1)
                 {
@@ -197,6 +197,7 @@ namespace Tankontroller.Scenes
                 }
             }
         }
+        //We also call the method stop() on tankMoveSound (sfx) when the escape key is pressed. This is to make sure that the sfx isn't playing when we quit the game
         public override void Escape()
         {
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
